@@ -10,6 +10,8 @@
 
 **Improve chromosome synteny plots while preserving every supplied link.**
 
+[Try the bundled three-genome example](#try-it-without-genespace-or-genome-downloads) · [Inspect the input data and layouts](examples/rhynchospora/) · [Cite SynTangle](CITATION.cff)
+
 SynTangle changes the placement and orientation of whole chromosomes to reduce tangled synteny layouts. Internal coordinates and species row order stay fixed: chromosomes are never cut or rearranged internally.
 
 | Choose | What it does | R / command line |
@@ -103,6 +105,21 @@ syntangle run \
 ```
 
 Output directories must be new or empty. Starting from its GENESPACE layout, both workflows reach 9 crossings from 13, retaining all 37 links and 10 chromosomes. Full optimization closes its numerical crossing bound on this example. The illustrated sequence-order baseline has 55 crossings. This is our three-genome reanalysis, not the paper's full twenty-genome discovery. Search results can depend on the budget and software environment.
+
+### Check the two starting layouts
+
+The [example regression test](tests/test_rhynchospora_example.py) independently rescores the saved layouts. It also runs the flip helper and checks which chromosome changed orientation. Run it from the installed repository checkout.
+
+```bash
+python -m unittest discover -s tests -p 'test_rhynchospora_example.py' -v
+```
+
+| Starting layout | Initial crossings | Final crossings | Links retained |
+|---|---:|---:|---:|
+| Sequence order in the figure | 55 | 9 | 37 of 37 |
+| GENESPACE order in the flip example | 13 | 9 | 37 of 37 |
+
+The flip helper reverses the display of *R. breviuscula* chromosome `Chr2_h1`. Its score matches the saved optimised layout on this dataset. The heuristic alone gives no certificate of optimality.
 
 ## How it works
 
